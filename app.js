@@ -440,7 +440,6 @@ $('#bhelp').onclick = () => {
   <p>Tiến độ: ${human} đoạn dịch tay · ${n} đoạn dịch máy đã lưu · tổng ${total} đoạn.</p>
   <p>Mọi bản dịch, sổ từ, đánh dấu được lưu trong trình duyệt này. Nên sao lưu định kỳ:</p>
   <p><button id="exp">Xuất dữ liệu cá nhân</button> <button id="imp">Nhập dữ liệu</button></p>
-  <p><button onclick="forgetPack()">Xoá gói sách khỏi trình duyệt này</button></p>
   <p>Lưu ý: bản BABOK này là bản tặng hội viên IIBA, <b>không được phát tán</b> – chỉ dùng để tự học.</p></div>`);
 };
 

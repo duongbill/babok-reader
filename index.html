@@ -208,49 +208,20 @@ aside.open~#shade{display:block}
 <div id="tip"></div>
 <div id="drawer"><header><h2 id="dtitle"></h2><span id="dacts"></span><button id="dclose">✕</button></header><div id="dbody"></div></div>
 
+<script src="book.js"></script>
 <script src="glossary.js"></script>
 <script src="terms-vi.js"></script>
-<script>
-// Nội dung sách KHÔNG nằm trong repo. Nguồn sách (theo thứ tự):
-// 1) book.js + vi/*.js cạnh index.html (dùng cục bộ)  2) gói sách đã nạp vào trình duyệt (IndexedDB)  3) màn hình nạp gói
-const LOCAL = ['book.js','vi/vi-human.js'].concat([3,4,5,6,7,8,9,10,11,12].map(n => 'vi/ch' + String(n).padStart(2,'0') + '.js'));
-function loadJS(src){ return new Promise(r => { const e = document.createElement('script'); e.src = src; e.onload = () => r(true); e.onerror = () => r(false); document.body.appendChild(e); }); }
-const IDB = {
-  db(){ return new Promise((ok, no) => { const r = indexedDB.open('babok', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }); },
-  async get(k){ const d = await this.db(); return new Promise(ok => { const q = d.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => ok(q.result); q.onerror = () => ok(null); }); },
-  async set(k, v){ const d = await this.db(); return new Promise((ok, no) => { const t = d.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = ok; t.onerror = () => no(t.error); }); },
-  async del(k){ const d = await this.db(); return new Promise(ok => { const t = d.transaction('kv', 'readwrite'); t.objectStore('kv').delete(k); t.oncomplete = ok; }); }
-};
-function applyPack(p){
-  window.BOOK = p.book; window.VI_HUMAN = p.vi || {};
-  if (p.figs) p.book.forEach(ch => ch.blocks.forEach(b => { if (b.t === 'fig' && p.figs[b.src]) b.src = p.figs[b.src]; }));
-}
-function importScreen(msg){
-  const m = document.querySelector('#content');
-  m.innerHTML = `<div class="importbox"><h2>Nạp sách vào trình duyệt</h2>
-   <p>Trang web này chỉ là <b>trình đọc</b> – nội dung BABOK® Guide không được đăng công khai. Hãy chọn file gói sách <code>.babok</code> của bạn (tạo bằng <code>tools/pack.py</code> trên máy tính, rồi chép sang thiết bị này).</p>
-   <p>Gói chỉ được lưu trong trình duyệt của thiết bị này, không gửi đi đâu.</p>
-   <label class="pick"><input type="file" id="packfile" accept=".babok,.json,application/json" hidden>📂 Chọn file gói sách…</label>
-   <p class="help" id="packmsg">${msg || ''}</p></div>`;
-  document.querySelector('#packfile').onchange = async e => {
-    const f = e.target.files[0]; if (!f) return; const pm = document.querySelector('#packmsg');
-    pm.textContent = 'Đang đọc ' + (f.size / 1048576).toFixed(1) + ' MB…';
-    try{
-      const p = JSON.parse(await f.text()); if (!p.book) throw new Error('File không phải gói sách BABOK');
-      await IDB.set('pack', p); applyPack(p); pm.textContent = 'Đã nạp ✓'; loadJS('app.js');
-    }catch(err){ pm.textContent = '⚠ ' + err.message; }
-  };
-}
-(async () => {
-  let local = false;
-  if (location.protocol === 'file:' || !/github\.io$/.test(location.hostname)){
-    local = await loadJS('book.js');
-    if (local) for (const s of LOCAL.slice(1)) await loadJS(s);
-  }
-  if (!window.BOOK){ try{ const p = await IDB.get('pack'); if (p) applyPack(p); }catch(e){} }
-  if (window.BOOK) loadJS('app.js'); else importScreen();
-})();
-window.forgetPack = async () => { await IDB.del('pack'); location.reload(); };
-</script>
+<script src="vi/vi-human.js"></script>
+<script src="vi/ch03.js"></script>
+<script src="vi/ch04.js"></script>
+<script src="vi/ch05.js"></script>
+<script src="vi/ch06.js"></script>
+<script src="vi/ch07.js"></script>
+<script src="vi/ch08.js"></script>
+<script src="vi/ch09.js"></script>
+<script src="vi/ch10.js"></script>
+<script src="vi/ch11.js"></script>
+<script src="vi/ch12.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
