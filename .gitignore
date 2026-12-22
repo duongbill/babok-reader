@@ -1,0 +1,10 @@
+# Chỉ đăng phần mã trình đọc. Nội dung BABOK (book.js, vi/, fig/, *.babok, PDF) KHÔNG bao giờ được commit.
+*
+!.gitignore
+!index.html
+!app.js
+!glossary.js
+!terms-vi.js
+!manifest.webmanifest
+!icon.svg
+!README.md
