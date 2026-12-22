@@ -1,6 +1,6 @@
 const BOOK = window.BOOK, VI_HUMAN = window.VI_HUMAN || {};
 const GLOSSARY = window.GLOSSARY || [];
-const PDF = '../BABOK_Guide_v3_Member%20(1).pdf';
+const PDF = 'BABOK_Guide_v3_Member%20(1).pdf';
 const $ = s => document.querySelector(s);
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem('babok.'+k); return v==null?d:JSON.parse(v);}catch(e){return d} },

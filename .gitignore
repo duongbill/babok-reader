@@ -1,3 +1,5 @@
-# Chỉ đăng phần mã trình đọc. Nội dung BABOK (book.js, vi/, fig/, *.babok, PDF) KHÔNG bao giờ được commit.
-*
-!.gitignore
+# Bỏ qua gói .babok (không cần nữa khi tải trực tiếp book.js, vi/, fig/) và file hệ thống
+*.babok
+.DS_Store
+Thumbs.db
+__pycache__/
